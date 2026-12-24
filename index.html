@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PCIT Coding</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d9488">
+<style>
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --surface-muted:#f8fafc;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --accent:#0d9488;
+  --accent-hover:#0f766e;
+  --accent-soft:#ccfbf1;
+  --accent-tint:rgba(13,148,136,.08);
+  --accent-ink:#ffffff;
+  --danger:#dc2626;
+  --danger-bg:#fef2f2;
+  --danger-line:#fecaca;
+  --warn-bg:#fffbeb;
+  --warn-line:#fde68a;
+  --warn-ink:#92400e;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 4px 12px rgba(15,23,42,.08);
+  --radius:12px;
+  --radius-sm:8px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;
+  font-size:13.5px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer;color:inherit;}
+input,select{font:inherit;}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+/* ===== Sticky Top Header ===== */
+header.top{
+  position:sticky;
+  top:0;
+  z-index:70;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.header-inner{
+  max-width:1360px;
+  margin:0 auto;
+  padding:8px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+header.top h1{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  margin:0;
+  white-space:nowrap;
+}
+
+/* Segmented Tabs */
+.tabs{
+  display:inline-flex;
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:3px;
+  border-radius:999px;
+  gap:2px;
+}
+.tabs button{
+  padding:5px 14px;
+  border-radius:999px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:600;
+  transition:all .15s ease;
+  white-space:nowrap;
+}
+.tabs button:hover{color:var(--ink);}
+.tabs button.active{
+  background:var(--surface);
+  color:var(--accent-hover);
+  box-shadow:var(--shadow-sm);
+}
+
+.spacer{flex:1;}
+
+.save-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  color:var(--muted);
+  white-space:nowrap;
+}
+.save-pill::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#10b981;
+}
+.save-pill.dirty{
+  background:var(--warn-bg);
+  border-color:var(--warn-line);
+  color:var(--warn-ink);
+}
+.save-pill.dirty::before{background:#f59e0b;}
+
+/* ===== Main Container ===== */
+.wrap{
+  max-width:1360px;
+  margin:0 auto;
+  padding:8px 14px 18px;
+}
+
+/* ===== Buttons & Inputs ===== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:6px 12px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:500;
+  transition:all .14s ease;
+  white-space:nowrap;
+}
+.btn:hover:not(:disabled){
+  background:var(--surface-muted);
+  border-color:#94a3b8;
+}
+.btn:active:not(:disabled){transform:translateY(1px);}
+.btn.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+  font-weight:600;
+  box-shadow:0 1px 2px rgba(13,148,136,.25);
+}
+.btn.primary:hover:not(:disabled){
+  background:var(--accent-hover);
+  border-color:var(--accent-hover);
+}
+.btn.ghost{
+  border-color:transparent;
+  background:transparent;
+  color:var(--muted);
+}
+.btn.ghost:hover:not(:disabled){
+  background:var(--bg);
+  color:var(--ink);
+}
+.btn.danger{
+  color:var(--danger);
+  border-color:var(--danger-line);
+  background:var(--surface);
+}
+.btn.danger:hover:not(:disabled){
+  background:var(--danger-bg);
+  border-color:#fca5a5;
+}
+.btn.small{
+  padding:4px 9px;
+  font-size:12px;
+  border-radius:6px;
+}
+.btn.pill{border-radius:999px;}
+.btn.active-toggle{
+  background:var(--accent-tint);
+  border-color:var(--accent);
+  color:var(--accent-hover);
+  font-weight:600;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+label.small,.small{font-size:12px;color:var(--muted);}
+label.check-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 9px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface-muted);
+  font-size:12px;
+  color:var(--ink);
+  cursor:pointer;
+  user-select:none;
+  white-space:nowrap;
+}
+label.check-pill:hover{border-color:var(--line-strong);}
+label.check-pill input{margin:0;accent-color:var(--accent);}
+
+input[type="text"],input[type="url"],input[type="date"],input[type="number"],select{
+  padding:5px 9px;
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-sm);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  max-width:100%;
+  transition:border-color .15s ease;
+}
+input[type="text"]:focus,input[type="url"]:focus,input[type="date"]:focus,input[type="number"]:focus,select:focus{
+  border-color:var(--accent);
+}
+#urlInput{flex:1;min-width:180px;}
+
+/* ===== Cards / Panels ===== */
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:12px 14px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.panel h2{
+  font-size:13.5px;
+  font-weight:700;
+  margin:0 0 10px;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.row + .row{margin-top:8px;}
+
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ===== Quick Context Bar & Collapsible Drawer ===== */
+.context-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:8px;
+  overflow:hidden;
+}
+.context-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:8px 12px;
+}
+.context-select-wrap{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.context-select-wrap select{
+  font-weight:600;
+  padding:5px 10px;
+  background:var(--surface-muted);
+  border-color:var(--line);
+}
+.video-name-chip{
+  font-size:12px;
+  color:var(--muted);
+  max-width:220px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.drawer-toggle .chev{
+  display:inline-block;
+  transition:transform .2s ease;
+  font-size:11px;
+}
+.context-card.open .drawer-toggle .chev{
+  transform:rotate(180deg);
+}
+.settings-drawer{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .24s ease;
+  border-top:0 solid var(--line);
+  background:var(--surface-muted);
+}
+.context-card.open .settings-drawer{
+  grid-template-rows:1fr;
+  border-top-width:1px;
+}
+.settings-drawer-inner{
+  overflow:hidden;
+}
+.settings-drawer-pad{
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.drawer-section{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding-bottom:9px;
+  border-bottom:1px dashed var(--line);
+}
+.drawer-section:last-child{
+  padding-bottom:0;
+  border-bottom:none;
+}
+.drawer-label{
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--muted);
+  min-width:64px;
+}
+
+/* ===== コーディング画面グリッド（配置はCSSのみで切替。プレーヤーは作り直さない） ===== */
+.coding-grid{
+  display:grid;
+  gap:9px;
+  grid-template-columns:minmax(0,1fr) 214px;
+  grid-template-areas:"video buttons" "timeline timeline";
+  align-items:stretch;
+}
+.area-video{grid-area:video;min-width:0;}
+.area-buttons{grid-area:buttons;min-width:0;}
+.area-timeline{grid-area:timeline;min-width:0;}
+
+/* ===== Video Frame ===== */
+.video-card{
+  height:100%;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:8px;
+  box-shadow:var(--shadow);
+}
+.video-box{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  height:clamp(220px,calc(100dvh - 518px),520px);
+  max-height:56vh;
+  background:#0b1120;
+  border-radius:9px;
+  overflow:hidden;
+}
+.video-box video,.video-box .yt-holder{position:absolute;inset:0;width:100%;height:100%;}
+.video-box video{background:#000;object-fit:contain;}
+.video-box .yt-holder iframe{width:100%;height:100%;border:0;}
+.video-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  color:#cbd5e1;
+  text-align:center;
+  padding:20px;
+  background:radial-gradient(circle at center,#1e293b 0%,#0f172a 100%);
+}
+.video-placeholder .drop-icon{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#94a3b8;
+}
+.video-placeholder .title{
+  font-size:15px;
+  font-weight:600;
+  color:#f1f5f9;
+}
+.video-placeholder .sub{
+  font-size:12px;
+  color:#94a3b8;
+  max-width:340px;
+}
+.video-placeholder .empty-open-btn{
+  margin-top:4px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:7px 15px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  box-shadow:0 2px 8px rgba(13,148,136,.35);
+}
+.video-placeholder .empty-open-btn:hover{background:var(--accent-hover);}
+.video-box.dragover{outline:3px dashed var(--accent);outline-offset:-6px;}
+
+/* Floating Toast inside Video Area */
+.mark-toast{
+  position:absolute;
+  left:50%;
+  bottom:14px;
+  transform:translate(-50%,12px);
+  background:rgba(15,23,42,.88);
+  backdrop-filter:blur(6px);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .18s ease,transform .18s ease;
+  z-index:10;
+  white-space:nowrap;
+}
+.mark-toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.mark-toast .toast-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex:none;
+}
+.mark-toast .toast-hint{
+  font-size:11px;
+  font-weight:400;
+  color:#cbd5e1;
+  border-left:1px solid rgba(255,255,255,.22);
+  padding-left:8px;
+}
+
+/* Unified Player Controls Bar */
+.player-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:nowrap;
+  margin-top:8px;
+  padding:2px 2px 0;
+}
+.player-bar .time{
+  font-variant-numeric:tabular-nums;
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  min-width:82px;
+  text-align:right;
+}
+#seekBar{
+  flex:1;
+  min-width:80px;
+  accent-color:var(--accent);
+  height:5px;
+  cursor:pointer;
+}
+
+/* ===== Category Coding Buttons Panel ===== */
+.buttons-card{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:8px 10px;
+  box-shadow:var(--shadow);
+}
+.buttons-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:6px;
+  padding-bottom:5px;
+  border-bottom:1px solid var(--line);
+}
+.buttons-head .ttl{
+  white-space:nowrap;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+.buttons-head .tip-inline{
+  font-size:11px;
+  color:var(--muted);
+  margin-left:auto;
+  margin-right:8px;
+}
+.cat-buttons{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(8,minmax(0,1fr));
+  gap:5px;
+  flex:1;
+}
+.cat-btn{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  text-align:left;
+  padding:6px 8px 6px 9px;
+  border-radius:8px;
+  border:1.5px solid var(--cat-color,var(--line));
+  border-left:8px solid var(--cat-color,var(--accent));
+  background:var(--cat-bg,var(--surface));
+  color:var(--ink);
+  min-height:42px;
+  overflow:hidden;
+  transition:transform .1s ease,box-shadow .12s ease,background-color .12s ease,border-color .12s ease;
+}
+.cat-btn:hover:not(:disabled){
+  border-color:var(--cat-color,var(--line-strong));
+  box-shadow:var(--shadow-sm);
+  filter:brightness(.98);
+}
+.cat-btn:active:not(:disabled){transform:scale(.98);}
+.cat-btn:disabled{opacity:.48;cursor:not-allowed;}
+.cat-btn .left{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.cat-btn .kbd{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  border-radius:4px;
+  background:var(--bg);
+  border:1px solid var(--line-strong);
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--muted);
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.cat-btn .nm{
+  font-size:10.5px;
+  color:var(--muted);
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cat-btn .nm b{
+  display:block;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+.cat-btn .cnt{
+  font-size:14px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  min-width:20px;
+  text-align:right;
+  padding:1px 5px;
+  border-radius:999px;
+  background:var(--surface-muted);
+  flex:none;
+}
+@keyframes catFlash{
+  0%{box-shadow:0 0 0 0 rgba(13,148,136,.45);background:var(--cat-bg);}
+  100%{box-shadow:0 0 0 8px rgba(13,148,136,0);}
+}
+.cat-btn.flash{
+  animation:catFlash .32s ease-out;
+}
+/* 記録の追加と削除 */
+.field-wrap{display:flex;flex-direction:column;gap:3px;}
+.field-wrap .field-label{font-size:11px;color:var(--muted);font-weight:600;}
+.cat-undo-slot{display:none;}
+/* ===== Timeline ===== */
+.tl{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:7px 12px;
+  box-shadow:var(--shadow);
+}
+.tl-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.tl-head .ttl{
+  font-weight:700;
+  font-size:13px;
+  margin-right:4px;
+}
+.tl-zoom-group{
+  display:inline-flex;
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:2px;
+  border-radius:999px;
+  gap:2px;
+}
+.tl-head button{
+  padding:3px 10px;
+  font-size:11.5px;
+  font-weight:600;
+  border-radius:999px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  transition:all .12s ease;
+}
+.tl-head button:hover{color:var(--ink);}
+.tl-head button.active{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:var(--shadow-sm);
+}
+#tlExpandBtn{
+  display:none;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+}
+.tl-head .hint{font-size:11.5px;color:var(--muted);margin-left:auto;}
+.tl-row{display:flex;align-items:center;gap:8px;height:19px;}
+.tl-row .lab{
+  width:36px;
+  flex:none;
+  text-align:right;
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+}
+.tl-track{
+  position:relative;
+  flex:1;
+  height:100%;
+  overflow:hidden;
+  border-bottom:1px solid #f1f5f9;
+  touch-action:pan-y;
+  cursor:pointer;
+}
+.tl-row:nth-child(even) .tl-track{background:rgba(248,250,252,.65);}
+.tl-inner{position:absolute;top:0;bottom:0;left:0;width:100%;will-change:transform;}
+.tl-playhead{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#ef4444;
+  transform:translateX(-1px);
+  pointer-events:none;
+  z-index:3;
+  box-shadow:0 0 4px rgba(239,68,68,.5);
+}
+.mark{
+  position:absolute;
+  top:50%;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  border:2px solid #fff;
+  transform:translate(-50%,-50%);
+  padding:0;
+  z-index:2;
+  touch-action:none;
+  box-shadow:0 0 0 1px rgba(15,23,42,.22);
+  transition:transform .1s ease;
+}
+.mark:hover{transform:translate(-50%,-50%) scale(1.25);z-index:4;}
+.mark.active-coding{width:14px;height:14px;}
+.tl-ruler{display:flex;align-items:center;gap:8px;height:16px;margin-top:1px;}
+.tl-ruler .lab{width:36px;flex:none;}
+.tl-ruler .tl-track{border-bottom:none;background:transparent !important;}
+.tl-tick{
+  position:absolute;
+  top:2px;
+  font-size:10px;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+  transform:translateX(-50%);
+  white-space:nowrap;
+}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);}
+.legend .chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  font-size:12px;
+  font-weight:500;
+  transition:all .12s ease;
+}
+.legend .chip:hover{border-color:var(--line-strong);background:var(--surface-muted);}
+.legend .chip .dot{width:10px;height:10px;border-radius:50%;flex:none;}
+.legend .chip.off{opacity:.4;text-decoration:line-through;}
+
+/* ===== Tables, Comparison & Trend ===== */
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;}
+th,td{
+  padding:7px 9px;
+  border-bottom:1px solid var(--line);
+  text-align:right;
+  font-size:12.5px;
+  white-space:nowrap;
+}
+thead th, tr:first-child th{
+  background:var(--surface-muted);
+  color:var(--muted);
+  font-size:11.5px;
+  font-weight:700;
+  border-bottom:1px solid var(--line-strong);
+}
+th{white-space:normal;word-break:break-word;}
+th:first-child,td:first-child{text-align:left;font-weight:700;}
+tbody tr:hover td{background:rgba(241,245,249,.65);}
+tr.total-row td{
+  font-weight:700;
+  background:var(--surface-muted);
+  border-top:1px solid var(--line-strong);
+}
+.table-scroll{overflow-x:auto;}
+.cols{display:flex;gap:12px;flex-wrap:wrap;}
+.cols > .panel{flex:1;min-width:280px;margin-bottom:0;}
+.unmatched{max-height:320px;overflow-y:auto;}
+.unmatched button{
+  display:flex;
+  width:100%;
+  gap:10px;
+  align-items:baseline;
+  text-align:left;
+  padding:7px 9px;
+  border:none;
+  border-bottom:1px solid var(--line);
+  background:none;
+  transition:background .12s ease;
+}
+.unmatched button:hover{background:var(--accent-tint);}
+.unmatched .t{
+  font-variant-numeric:tabular-nums;
+  font-weight:600;
+  color:var(--accent-hover);
+  flex:none;
+}
+.empty{color:var(--muted);font-size:13px;padding:10px 0;}
+.trend-point{cursor:pointer;}
+.trend-point:hover circle:last-of-type{r:7.5;}
+footer.note{
+  color:var(--muted);
+  font-size:11.5px;
+  margin-top:16px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  line-height:1.7;
+}
+@media (orientation:landscape){
+  .buttons-head .tip-inline{display:none;}
+}
+/* ===== メニュー・コンパクト操作列・時間軸トグル ===== */
+.menu-btn{width:40px;height:36px;flex:none;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:19px;line-height:1;}
+.menu-btn[aria-expanded="true"]{background:var(--accent);color:#fff;border-color:var(--accent);}
+.player-bar{gap:6px;}
+#playBtn,#backBtn{width:40px;height:32px;min-width:40px;padding:0;flex:none;font-size:13px;}
+#tlToggleBtn{height:32px;flex:none;padding:0 11px;border-radius:999px;}
+#tlToggleBtn[aria-expanded="true"]{background:var(--accent);color:#fff;border-color:var(--accent);}
+#tlToggleBtn{position:relative;}
+#tlToggleBtn.blind-on::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#e5484d;border:2px solid #fff;}
+.area-timeline{display:none;}
+.compare-video-slot{margin-bottom:9px;}
+.menu-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:65;display:none;}
+.menu-backdrop.open{display:block;}
+.menu-card{margin-bottom:0;}
+.menu-card:not(.open){display:none;}
+.menu-card.open{
+  position:fixed;
+  top:calc(var(--header-h,54px) + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  width:min(1332px,calc(100vw - 24px));
+  max-height:calc(100dvh - var(--header-h,54px) - 18px);
+  overflow-y:auto;
+  z-index:68;
+  margin:0;
+  border-color:var(--line-strong);
+  box-shadow:0 12px 32px rgba(15,23,42,.22);
+}
+.menu-card.open .settings-drawer{border-top-width:0;}
+.share-btn{
+  border-color:var(--accent);
+  color:var(--accent-hover);
+  background:var(--accent-tint);
+  font-weight:600;
+}
+.share-btn:hover:not(:disabled){
+  background:var(--accent-soft);
+  border-color:var(--accent-hover);
+}
+.menu-head-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.menu-head-title{
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.menu-group{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.menu-group.full{grid-column:1 / -1;}
+.menu-group.danger-group{
+  border-color:var(--danger-line);
+  background:#fffafa;
+}
+.menu-group-title{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+  letter-spacing:.02em;
+}
+.menu-group.danger-group .menu-group-title{color:var(--danger);}
+.menu-row{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.menu-row.center{align-items:center;}
+.danger-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.danger-item{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.danger-item .btn{width:100%;}
+.danger-desc{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.3;
+  padding-inline:2px;
+}
+@media (max-width:760px){
+  .menu-grid{grid-template-columns:minmax(0,1fr);}
+  .danger-grid{grid-template-columns:minmax(0,1fr);}
+}
+.compare-video-slot .video-card{height:auto;}
+body.compare-open #tlToggleBtn{display:none;}
+body.timeline-open .area-timeline{display:block;}
+.video-box{height:auto;max-height:none;margin-inline:auto;}
+body.compare-open .compare-video-slot .video-box{
+  width:min(100%,max(260px,calc((100dvh - 510px) * 16 / 9)));
+  height:auto;
+  max-height:none;
+}
+/* ===== タブレット縦置き: 動画上・ボタン4列×2段・時間軸下 ===== */
+@media (min-width:600px) and (orientation:portrait){
+  .coding-grid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"video" "timeline" "buttons";
+  }
+  .video-box{height:auto;max-height:42vh;}
+  .cat-buttons{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;}
+  .cat-btn{min-height:52px;}
+  .tl-row{height:23px;}
+}
+/* ===== 狭い横画面（タブレット横など）: 右ボタンは維持し少し細く ===== */
+@media (max-width:1024px) and (orientation:landscape){
+  .coding-grid{grid-template-columns:minmax(0,1fr) 188px;}
+  .buttons-head .tip-inline{display:none;}
+}
+/* ===== スマホ縦置き: 動画→ボタン（TA全幅・左Do・右Don't＋戻す）→細い時間軸 ===== */
+@media (max-width:599px) and (orientation:portrait){
+  .header-inner{padding:6px 8px;gap:6px;flex-wrap:nowrap;}
+  .wrap{padding:6px 8px 14px;}
+  header.top h1{font-size:13px;}
+  .tabs button{padding:4px 8px;font-size:11.5px;}
+  #saveState{display:none;}
+  .context-bar{padding:5px 8px;gap:5px;flex-wrap:nowrap;}
+  .context-select-wrap label{display:none;}
+  .context-select-wrap select{max-width:126px;padding:4px 5px;}
+  .context-bar .btn,.context-bar .check-pill{padding:3px 7px;font-size:11px;}
+  .video-name-chip{display:none;}
+  .drawer-label{min-width:100%;}
+  .coding-grid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"video" "timeline" "buttons";
+    gap:7px;
+  }
+  .video-card{padding:6px;}
+  .video-box{height:auto;max-height:none;}
+  body.timeline-open .video-box{width:78%;}
+  .player-bar .time{min-width:58px;}
+  .video-placeholder{padding:10px;gap:6px;}
+  .video-placeholder .drop-icon{display:none;}
+  .video-placeholder .sub{display:none;}
+  .player-bar{margin-top:6px;gap:6px;}
+  .player-bar .time{min-width:70px;font-size:11px;}
+  .tl{padding:5px 8px;}
+  .tl-head{margin-bottom:2px;}
+  .tl-head .ttl{font-size:12px;}
+  .tl-head .hint{display:none;}
+  .tl-row{height:11px;gap:5px;}
+  .tl-row .lab{width:28px;font-size:10px;}
+  .tl-ruler{height:13px;gap:5px;}
+  .tl-ruler .lab{width:28px;}
+  .mark{width:9px;height:9px;border-width:1px;}
+  .mark.active-coding{width:10px;height:10px;}
+  #tlExpandBtn{display:inline-block;}
+  .tl.expanded{
+    position:fixed;left:8px;right:8px;bottom:8px;z-index:60;
+    box-shadow:var(--shadow-md);
+  }
+  .tl.expanded .tl-row{height:30px;}
+  .tl.expanded .mark{width:16px;height:16px;}
+  .buttons-card{padding:6px 8px;}
+  .buttons-head{margin-bottom:4px;padding-bottom:3px;}
+  .buttons-head .tip-inline{display:none;}
+  .cat-buttons{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:none;
+    grid-template-areas:"ta ta" "bd qu" "rf cm" "lp nta" "up undo";
+    gap:5px;
+  }
+  .cat-pos-TA{grid-area:ta;} .cat-pos-BD{grid-area:bd;} .cat-pos-RF{grid-area:rf;}
+  .cat-pos-LP{grid-area:lp;} .cat-pos-UP{grid-area:up;} .cat-pos-QU{grid-area:qu;}
+  .cat-pos-CM{grid-area:cm;} .cat-pos-NTA{grid-area:nta;}
+  .cat-undo-slot{
+    grid-area:undo;
+    display:flex;align-items:center;justify-content:center;
+    min-height:38px;padding:5px 8px;border-radius:8px;
+    border:1.5px dashed var(--line-strong);background:var(--surface);
+    color:var(--muted);font-size:13px;font-weight:600;
+  }
+  .cat-undo-slot:active:not(:disabled){transform:scale(.98);}
+  .cat-undo-slot:disabled{opacity:.45;cursor:not-allowed;}
+  #undoBtn{display:none;}
+  .cat-btn{min-height:38px;padding:5px 8px;}
+}
+/* ===== スマホ横置き: 動画左・ボタン右1列・下に細い時間軸 ===== */
+@media (max-height:520px) and (orientation:landscape){
+  .header-inner{padding:4px 10px;gap:8px;flex-wrap:nowrap;}
+  .wrap{padding:5px 10px 10px;}
+  header.top h1{font-size:13px;}
+  .tabs button{padding:3px 9px;font-size:11.5px;}
+  #saveState{display:none;}
+  .context-card{margin-bottom:5px;}
+  .context-bar{padding:4px 8px;gap:5px;flex-wrap:nowrap;overflow-x:auto;}
+  .context-select-wrap select{max-width:160px;}
+  .video-name-chip{display:none;}
+  .coding-grid{
+    grid-template-columns:minmax(0,1fr) 308px;
+    grid-template-areas:"video buttons" "timeline timeline";
+    gap:6px;
+  }
+  .video-card{padding:5px;}
+  .video-box{height:calc(100dvh - 268px);min-height:104px;max-height:none;}
+  .video-placeholder .drop-icon,.video-placeholder .sub{display:none;}
+  .player-bar{margin-top:4px;}
+  .buttons-card{padding:5px 7px;}
+  .buttons-head{margin-bottom:3px;padding-bottom:2px;}
+  .buttons-head .tip-inline{display:none;}
+  .cat-buttons{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:3px;}
+  .cat-btn{min-height:32px;padding:2px 7px;}
+  .cat-btn .nm b{display:inline;font-size:12px;margin-right:3px;}
+  .cat-btn .nm{font-size:10px;}
+  .tl{padding:4px 10px;}
+  .tl-head{margin-bottom:1px;}
+  .tl-head .hint{display:none;}
+  .tl-row{height:9px;}
+  .tl-ruler{height:12px;}
+  .mark{width:9px;height:9px;border-width:1px;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="header-inner">
+    <button class="menu-btn" id="settingsToggleBtn" aria-label="メニュー" aria-expanded="false" aria-controls="settingsDrawer">☰</button>
+    <div class="brand">
+      <h1>PCIT Coding</h1>
+    </div>
+    <nav class="tabs" aria-label="画面切替">
+      <button id="tab-coding" class="active" aria-selected="true">コーディング</button>
+      <button id="tab-compare" aria-selected="false">比較</button>
+      <button id="tab-trend" aria-selected="false">推移</button>
+    </nav>
+    <span class="spacer"></span>
+    <span id="saveState" class="save-pill">保存済み</span>
+    <button class="btn small share-btn" id="exportBtn" title="記録をJSONとして共有・書き出し">共有</button>
+    <button class="btn primary small" id="saveBtn">保存</button>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+<div class="context-card menu-card" id="settingsCard">
+    <div class="settings-drawer" id="settingsDrawer">
+      <div class="settings-drawer-inner">
+        <div class="settings-drawer-pad">
+          <div class="menu-head-bar">
+            <span class="menu-head-title">メニュー</span>
+            <button type="button" class="btn small ghost" id="menuCloseBtn" aria-label="メニューを閉じる">✕ 閉じる</button>
+          </div>
+          <div class="menu-grid">
+            <div class="menu-group full">
+              <div class="menu-group-title">動画</div>
+              <div class="menu-row center">
+                <button class="btn small primary" id="openFileBtn">動画ファイルを開く</button>
+                <input type="file" id="fileInput" accept="video/*" hidden>
+                <input type="url" id="urlInput" placeholder="YouTubeまたはMP4等のURLを入力">
+                <button class="btn small" id="openUrlBtn">URLを開く</button>
+              </div>
+              <span class="small">ドラッグ＆ドロップ対応（ローカル動画はアップロードされません）</span>
+            </div>
+
+            <div class="menu-group">
+              <div class="menu-group-title">記録</div>
+              <div class="menu-row">
+                <span class="field-wrap">
+                  <label class="field-label" for="codingName">選択中の名前</label>
+                  <input type="text" id="codingName" placeholder="選択中の名前" size="16">
+                </span>
+                <span class="field-wrap">
+                  <label class="field-label" for="codingDate">コーディングした日</label>
+                  <input type="date" id="codingDate">
+                </span>
+              </div>
+              <div class="menu-row center">
+                <button class="btn small" id="addCodingBtn">＋ 新しい記録を追加</button>
+              </div>
+            </div>
+
+            <div class="menu-group">
+              <div class="menu-group-title">表示</div>
+              <div class="menu-row center">
+                <label class="check-pill" title="他人の印を時間軸上で隠します">
+                  <input type="checkbox" id="blindCheck"> 他の人の印を隠す
+                </label>
+                <label class="check-pill"><input type="checkbox" id="hideNamesCheck"> 名前を隠して表示</label>
+              </div>
+              <div class="menu-group-title" style="margin-top:4px">データの受け渡し</div>
+              <div class="menu-row center">
+                <button class="btn small" id="exportFileBtn">JSON書き出し</button>
+                <button class="btn small" id="importBtn">JSON読み込み</button>
+                <input type="file" id="importInput" accept="application/json,.json" hidden>
+              </div>
+            </div>
+
+            <div class="menu-group full danger-group">
+              <div class="menu-group-title">削除</div>
+              <div class="danger-grid">
+                <div class="danger-item">
+                  <button class="btn small danger" id="clearMarksBtn">印だけ全消去（やり直し）</button>
+                  <span class="danger-desc">記録は残る・「戻す」可</span>
+                </div>
+                <div class="danger-item">
+                  <button class="btn small danger" id="deleteCodingBtn">記録ごと削除</button>
+                  <span class="danger-desc">名前・日付・印をすべて削除</span>
+                </div>
+                <div class="danger-item">
+                  <button class="btn small danger" id="deleteAllBtn">すべての記録を消去</button>
+                  <span class="danger-desc">空の初期記録1件にリセット（動画は残る）</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- ============ コーディング画面 ============ -->
+<section class="screen active" id="screen-coding">
+  <!-- Compact Quick Context Bar + Collapsible Settings Drawer -->
+  <div class="context-card">
+    <div class="context-bar">
+      <div class="context-select-wrap">
+        <label class="small" for="codingSelect" style="font-weight:600">今入力している記録</label>
+        <select id="codingSelect" aria-label="今入力している記録を選択"></select>
+      </div>
+      <span id="videoName" class="video-name-chip" title=""></span>
+      <span class="spacer"></span>
+    </div>
+
+  </div>
+
+  <div class="coding-grid">
+    <!-- Video Column -->
+    <div class="area-video">
+      <div class="video-card">
+        <div class="video-box" id="videoBox">
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </div>
+            <div class="title">動画ファイルをドロップ、または開く</div>
+            <div class="sub">ローカル動画はブラウザ内のみで再生され、外部にアップロードされません。YouTube等のURLは左上のメニューから開けます。</div>
+            <button type="button" class="empty-open-btn" id="emptyOpenBtn">動画ファイルを選択</button>
+          </div>
+          <video id="videoEl" playsinline preload="metadata" style="display:none"></video>
+          <div class="yt-holder" id="ytHolder" style="display:none"></div>
+          <div class="mark-toast" id="markToast" role="status" aria-live="polite">
+            <span class="toast-dot" id="toastDot"></span>
+            <span id="toastText"></span>
+            <span class="toast-hint">Ctrl+Z で戻す</span>
+          </div>
+        </div>
+
+        <div class="player-bar">
+          <button class="btn primary small" id="playBtn" aria-label="再生" title="再生／一時停止 (Space)">▶</button>
+          <button class="btn small" id="backBtn" aria-label="5秒戻る" title="5秒戻る (←)">↺5</button>
+          <input type="range" id="seekBar" min="0" max="300" step="0.1" value="0" aria-label="再生位置">
+          <span class="time" id="timeLabel">0:00 / 0:00</span>
+          <button class="btn small" id="tlToggleBtn" aria-expanded="false" aria-controls="tlCoding">時間軸</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Buttons Column -->
+    <div class="area-buttons">
+      <div class="buttons-card">
+        <div class="buttons-head">
+          <span class="ttl">コーディング入力</span>
+          <span class="tip-inline">キー操作：<b>1〜8</b> 入力 / <b>Space</b> 再生・停止 / <b>←</b> 5秒戻る / <b>Ctrl+Z</b> 戻す / 時間軸の印は右クリック・長押しで削除</span>
+          <button class="btn small undo-action" id="undoBtn" title="取り消し (Ctrl+Z)" disabled>↩ 戻す</button>
+        </div>
+        <div id="catButtons"></div>
+      </div>
+    </div>
+
+    <!-- Timeline Row -->
+    <div class="area-timeline">
+      <div class="tl" id="tlCoding">
+        <div class="tl-head">
+          <span class="ttl">時間軸</span>
+          <div class="tl-zoom-group" role="group" aria-label="時間軸ズーム">
+            <button data-view="30">30秒</button>
+            <button data-view="60" class="active">60秒</button>
+            <button data-view="all">全体</button>
+          </div>
+          <button id="tlExpandBtn">時間軸を拡大</button>
+          <span class="hint">クリックでその場面へ移動</span>
+        </div>
+        <div id="tlCodingBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 比較画面 ============ -->
+<section class="screen" id="screen-compare">
+  <div class="panel">
+    <div class="row">
+      <label class="small" style="font-weight:600">比較する2つ</label>
+      <select id="compareA"></select>
+      <span class="small" style="font-weight:700">×</span>
+      <select id="compareB"></select>
+      <label class="small">許容範囲 ±<input type="number" id="toleranceInput" min="0" max="30" step="0.5" value="3" style="width:64px"> 秒</label>
+      <span class="spacer"></span>
+      <button class="btn small" id="copyTsvBtn">件数表をコピー（Excel用）</button>
+      <button class="btn small" id="downloadTsvBtn">TSV出力</button>
+    </div>
+    <div class="row small">
+      一致率は「厳密（数だけ）」の形で表示します。厳密は同じカテゴリで許容範囲内の印を最も近い同士1対1で対応付けたもの、数だけはカテゴリごとの件数の少ない方÷多い方の合計です。
+    </div>
+  </div>
+  <div class="compare-video-slot" id="compareVideoSlot"></div>
+  <div class="tl" id="tlCompare" style="margin-top:9px">
+    <div class="tl-head">
+      <span class="ttl">全員分の重ね表示</span>
+      <div class="tl-zoom-group" role="group" aria-label="比較時間軸ズーム">
+        <button data-view="30">30秒</button>
+        <button data-view="60">60秒</button>
+        <button data-view="all" class="active">全体</button>
+      </div>
+      <span class="hint">下の名前を押すと表示／非表示を切り替えます</span>
+    </div>
+    <div id="tlCompareBody"></div>
+    <div class="legend" id="compareLegend"></div>
+  </div>
+  <div class="cols" style="margin-top:12px">
+    <div class="panel"><h2>カテゴリ別件数</h2><div class="table-scroll" id="countTable"></div></div>
+    <div class="panel"><h2>一致率表　厳密（数だけ）</h2><div class="table-scroll" id="agreeTable"></div></div>
+  </div>
+  <div class="cols" style="margin-top:12px">
+    <div class="panel"><h2 id="catAgreeTitle">カテゴリ別一致率</h2><div class="table-scroll" id="catAgreeTable"></div></div>
+    <div class="panel"><h2>片方にしかない印・カテゴリ違い（クリックでその場面へ）</h2>
+      <div class="unmatched" id="unmatchedList"></div></div>
+  </div>
+</section>
+
+<!-- ============ 推移画面 ============ -->
+<section class="screen" id="screen-trend">
+  <div class="panel">
+    <div class="row" style="margin-bottom:10px">
+      <label class="small" style="font-weight:600">基準の記録</label>
+      <select id="trendBase"></select>
+      <span class="small">他の記録を日付順に並べ、基準との一致率の推移を表示します。点を押すと比較画面へ移動します。</span>
+    </div>
+    <div id="trendChart"></div>
+    <div class="table-scroll" id="trendTable" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<footer class="note">
+  データは「保存」ボタンを押したときにこの端末のブラウザ内（localStorage）へ保存されます。自動保存はしません。<br>
+  ローカル動画はアップロードされず、この画面の中だけで再生されます。開き直すたびに動画を選び直してください。
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ================= 定数 ================= */
+const CATS=[
+ {code:"TA", name:"中立的会話",   color:"#64748b", bg:"#f1f5f9", group:"neutral"},
+ {code:"BD", name:"行動の説明",   color:"#d97706", bg:"#fef3c7", group:"do"},
+ {code:"RF", name:"繰り返し",     color:"#d97706", bg:"#fef3c7", group:"do"},
+ {code:"LP", name:"具体的賞賛",   color:"#d97706", bg:"#fef3c7", group:"do"},
+ {code:"UP", name:"一般的賞賛",   color:"#d97706", bg:"#fef3c7", group:"do"},
+ {code:"QU", name:"質問",         color:"#2563eb", bg:"#dbeafe", group:"dont"},
+ {code:"CM", name:"命令",         color:"#2563eb", bg:"#dbeafe", group:"dont"},
+ {code:"NTA",name:"否定的会話",   color:"#2563eb", bg:"#dbeafe", group:"dont"}
+];
+const CAT_GROUPS=[
+ {key:"neutral", label:"ニュートラル", color:"#64748b"},
+ {key:"do",      label:"望ましいスキル（Do）", color:"#d97706"},
+ {key:"dont",    label:"控えるスキル（Don't）", color:"#2563eb"}
+];
+const PALETTE=["#e5484d","#2f7fd0","#1a9e6b","#8e44ad","#b7791f","#d6336c","#0f766e","#5b6672","#e8590c","#1971c2"];
+const LS_KEY="codingTool.v1";
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function fmt(t){ if(!isFinite(t)||t<0)t=0; const m=Math.floor(t/60),s=Math.floor(t%60);
+  return m+":"+String(s).padStart(2,"0"); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ================= 状態 ================= */
+let state={
+  codings:[], activeId:null, tolerance:3,
+  blind:false, hideNames:false, visible:{},
+  compareA:null, compareB:null, trendBase:null
+};
+let dirty=false;
+let undoStack=[];
+let tlView={coding:"60", compare:"all"};
+let toastTimer=null;
+
+function activeCoding(){ return state.codings.find(c=>c.id===state.activeId)||null; }
+function codingById(id){ return state.codings.find(c=>c.id===id)||null; }
+function displayName(c){
+  if(!c)return "";
+  if(state.hideNames){
+    const i=state.codings.indexOf(c);
+    return String.fromCharCode(65+(i%26))+(i>=26?String(Math.floor(i/26)):"");
+  }
+  return c.name||"(無名)";
+}
+function countsOf(c){ const o={}; CATS.forEach(k=>o[k.code]=0);
+  c.marks.forEach(m=>{ if(o[m.cat]!==undefined)o[m.cat]++; }); return o; }
+function markDirty(){ dirty=true; updateSaveUI(); }
+function updateSaveUI(){
+  const el=$("saveState");
+  el.textContent=dirty?"未保存の変更あり":"保存済み";
+  el.classList.toggle("dirty",dirty);
+  document.querySelectorAll(".undo-action,.cat-undo-slot").forEach(b=>{
+    b.disabled=undoStack.length===0; });
+}
+
+/* ================= 初期状態 ================= */
+function todayISO(){
+  const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")
+    +"-"+String(d.getDate()).padStart(2,"0");
+}
+function makeInitialCoding(){
+  return {id:uid(),name:"新しい記録",date:todayISO(),color:PALETTE[0],marks:[]};
+}
+
+/* ================= 保存・読み込み（明示保存のみ） ================= */
+function saveData(){
+  try{
+    localStorage.setItem(LS_KEY,JSON.stringify(state));
+    dirty=false; updateSaveUI();
+  }catch(e){ alert("保存できませんでした: "+e.message); }
+}
+function loadData(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){
+      const s=JSON.parse(raw);
+      if(s&&Array.isArray(s.codings)&&s.codings.length){
+        state=Object.assign(state,s);
+        return;
+      }
+    }
+  }catch(e){ /* 壊れていたら初期状態へ */ }
+  const c=makeInitialCoding();
+  state.codings=[c];
+  state.activeId=c.id;
+  state.compareA=c.id;
+  state.compareB=c.id;
+  state.trendBase=c.id;
+  state.visible[c.id]=true;
+  dirty=false;
+}
+function ensureSelections(){
+  const ids=state.codings.map(c=>c.id);
+  if(!ids.includes(state.activeId))state.activeId=ids[0]||null;
+  if(!ids.includes(state.compareA))state.compareA=ids[0]||null;
+  if(!ids.includes(state.compareB)||state.compareB===state.compareA)
+    state.compareB=ids.find(id=>id!==state.compareA)||ids[0]||null;
+  if(!ids.includes(state.trendBase))state.trendBase=ids[0]||null;
+  state.codings.forEach(c=>{ if(state.visible[c.id]===undefined)state.visible[c.id]=true; });
+}
+
+/* ================= 一致率 ================= */
+function countAgreement(a,b){
+  const ca=countsOf(a),cb=countsOf(b);
+  let mn=0,mx=0;
+  CATS.forEach(k=>{ mn+=Math.min(ca[k.code],cb[k.code]); mx+=Math.max(ca[k.code],cb[k.code]); });
+  return mx===0?1:mn/mx;
+}
+function matchMarks(a,b,tol,sameCat){
+  const A=a.marks,B=b.marks;
+  const cand=[];
+  A.forEach(ma=>B.forEach(mb=>{
+    const dt=Math.abs(ma.t-mb.t);
+    if(dt<=tol && (sameCat?ma.cat===mb.cat:ma.cat!==mb.cat))
+      cand.push({ma,mb,dt});
+  }));
+  cand.sort((x,y)=>x.dt-y.dt);
+  const usedA=new Set(),usedB=new Set(),pairs=[];
+  cand.forEach(c=>{
+    if(usedA.has(c.ma.id)||usedB.has(c.mb.id))return;
+    usedA.add(c.ma.id); usedB.add(c.mb.id); pairs.push(c);
+  });
+  return {pairs,
+    onlyA:A.filter(m=>!usedA.has(m.id)),
+    onlyB:B.filter(m=>!usedB.has(m.id))};
+}
+function strictAgreement(a,b,tol){
+  const {pairs}=matchMarks(a,b,tol,true);
+  const total=a.marks.length+b.marks.length;
+  const denom=total-pairs.length;
+  return denom===0?1:pairs.length/denom;
+}
+function agreementText(a,b){
+  if(!a||!b)return "-";
+  if(a.id===b.id)return "1.00（1.00）";
+  return strictAgreement(a,b,state.tolerance).toFixed(2)
+    +"（"+countAgreement(a,b).toFixed(2)+"）";
+}
+
+/* ================= プレーヤー ================= */
+const player={mode:"none", yt:null, ytReady:false, objectUrl:null, duration:0};
+const videoEl=$("videoEl");
+function getTime(){
+  if(player.mode==="youtube"&&player.ytReady&&player.yt.getCurrentTime)
+    return player.yt.getCurrentTime()||0;
+  if(player.mode==="local"||player.mode==="url")return videoEl.currentTime||0;
+  return 0;
+}
+function getDuration(){
+  if(player.mode==="youtube"&&player.ytReady&&player.yt.getDuration)
+    return player.yt.getDuration()||0;
+  if(player.mode==="local"||player.mode==="url")
+    return isFinite(videoEl.duration)?videoEl.duration:0;
+  return 0;
+}
+function isPlaying(){
+  if(player.mode==="youtube"&&player.ytReady&&player.yt.getPlayerState)
+    return player.yt.getPlayerState()===1;
+  if(player.mode==="local"||player.mode==="url")return !videoEl.paused&&!videoEl.ended;
+  return false;
+}
+function playPause(){
+  if(player.mode==="youtube"&&player.ytReady){
+    isPlaying()?player.yt.pauseVideo():player.yt.playVideo();
+  }else if(player.mode==="local"||player.mode==="url"){
+    isPlaying()?videoEl.pause():videoEl.play();
+  }
+}
+function seekTo(t){
+  t=Math.max(0,t);
+  if(player.mode==="youtube"&&player.ytReady)player.yt.seekTo(t,true);
+  else if(player.mode==="local"||player.mode==="url")videoEl.currentTime=t;
+  updatePlayerUI();
+}
+function showPlayer(mode){
+  player.mode=mode;
+  $("videoPlaceholder").style.display=mode==="none"?"flex":"none";
+  videoEl.style.display=(mode==="local"||mode==="url")?"block":"none";
+  $("ytHolder").style.display=mode==="youtube"?"block":"none";
+}
+function setVideoLabel(text){
+  const el=$("videoName");
+  el.textContent=text;
+  el.title=text;
+}
+function openLocalFile(file){
+  if(!file)return;
+  if(player.objectUrl)URL.revokeObjectURL(player.objectUrl);
+  player.objectUrl=URL.createObjectURL(file);
+  if(player.mode==="youtube"&&player.ytReady)player.yt.pauseVideo();
+  videoEl.src=player.objectUrl;
+  showPlayer("local");
+  setVideoLabel(file.name);
+}
+function parseYouTubeId(url){
+  const m=String(url).match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m?m[1]:null;
+}
+let ytApiPromise=null;
+function loadYouTubeApi(){
+  if(window.YT&&window.YT.Player)return Promise.resolve();
+  if(ytApiPromise)return ytApiPromise;
+  ytApiPromise=new Promise((resolve,reject)=>{
+    const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{ if(prev)prev(); resolve(); };
+    const s=document.createElement("script");
+    s.src="https://www.youtube.com/iframe_api";
+    s.onerror=()=>reject(new Error("YouTube APIを読み込めませんでした（通信環境をご確認ください）"));
+    document.head.appendChild(s);
+  });
+  return ytApiPromise;
+}
+async function openYouTube(id){
+  showPlayer("youtube");
+  setVideoLabel("YouTube: "+id);
+  try{
+    await loadYouTubeApi();
+    if(player.yt&&player.ytReady){ player.yt.loadVideoById(id); return; }
+    player.yt=new YT.Player("ytHolder",{
+      videoId:id,
+      playerVars:{playsinline:1,rel:0,modestbranding:1},
+      events:{
+        onReady:()=>{ player.ytReady=true; updatePlayerUI(); },
+        onStateChange:()=>updatePlayerUI(),
+        onError:e=>{
+          if(e&&e.data===153){
+            alert("YouTubeエラー153：HTMLファイルを直接開いているため、YouTubeが埋め込み元を確認できず再生を止めています。アプリをWeb上に置くか、アプリ化すると再生できます。動画ファイルを開く方法はそのまま使えます。");
+          }else{
+            alert("このYouTube動画は埋め込み再生できない可能性があります（埋め込み禁止・年齢制限・非公開など）。");
+          }
+        }
+      }
+    });
+  }catch(e){ alert(e.message); }
+}
+function openUrl(url){
+  url=String(url||"").trim(); if(!url)return;
+  const ytId=parseYouTubeId(url);
+  if(ytId){ openYouTube(ytId); return; }
+  if(player.mode==="youtube"&&player.ytReady)player.yt.pauseVideo();
+  videoEl.src=url;
+  showPlayer("url");
+  setVideoLabel(url);
+}
+
+function updatePlayerUI(){
+  const t=getTime(),d=getDuration();
+  $("timeLabel").textContent=fmt(t)+" / "+fmt(d);
+  const bar=$("seekBar");
+  if(document.activeElement!==bar){
+    bar.max=d>0?d:300;
+    bar.value=t;
+  }
+  $("playBtn").textContent=isPlaying()?"❚❚":"▶"; $("playBtn").setAttribute("aria-label",isPlaying()?"一時停止":"再生");
+  updateTimelinePositions();
+}
+setInterval(()=>{
+  updatePlayerUI();
+},120);
+</script>
+
+<script>
+"use strict";
+/* ================= トースト通知 ================= */
+function showMarkToast(catObj,t){
+  const el=$("markToast");
+  if(!el)return;
+  $("toastDot").style.background=catObj.color;
+  $("toastText").textContent=`${catObj.code} ${catObj.name} (${fmt(t)})`;
+  el.classList.add("show");
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),1800);
+}
+
+/* ================= カテゴリボタン ================= */
+function renderCatButtons(){
+  const c=activeCoding();
+  const counts=c?countsOf(c):{};
+  let html=`<div class="cat-buttons">`;
+  CATS.forEach((cat,idx)=>{
+    html+=`<button class="cat-btn cat-pos-${cat.code}" data-cat="${cat.code}" ${c?"":"disabled"}
+      style="--cat-color:${cat.color};--cat-bg:${cat.bg}"
+      title="数字キー ${idx+1}：${cat.name}">
+      <span class="left">
+        <span class="kbd">${idx+1}</span>
+        <span class="nm"><b>${cat.code}</b>${cat.name}</span>
+      </span>
+      <span class="cnt">${counts[cat.code]||0}</span>
+    </button>`;
+  });
+  html+=`<button class="cat-undo-slot" id="undoSlotBtn" title="取り消し (Ctrl+Z)" ${undoStack.length?"":"disabled"}>↩ 戻す</button>`;
+  html+=`</div>`;
+  $("catButtons").innerHTML=html;
+  document.querySelectorAll(".cat-btn").forEach(b=>{
+    b.addEventListener("click",()=>addMark(b.dataset.cat));
+  });
+  const slot=$("undoSlotBtn");
+  if(slot)slot.addEventListener("click",undo);
+}
+function addMark(cat){
+  const c=activeCoding();
+  if(!c)return;
+  const mark={id:uid(),t:Math.round(getTime()*10)/10,cat};
+  c.marks.push(mark); c.marks.sort((a,b)=>a.t-b.t);
+  undoStack.push({type:"add",codingId:c.id,mark});
+  markDirty();
+  renderCatButtons();
+  renderTimelines();
+  const catObj=CATS.find(k=>k.code===cat);
+  if(catObj)showMarkToast(catObj,mark.t);
+  const btn=document.querySelector(`.cat-btn[data-cat="${cat}"]`);
+  if(btn){
+    btn.classList.remove("flash");
+    void btn.offsetWidth;
+    btn.classList.add("flash");
+  }
+}
+function deleteMark(codingId,markId){
+  const c=codingById(codingId);
+  if(!c)return;
+  const i=c.marks.findIndex(m=>m.id===markId);
+  if(i<0)return;
+  const [mark]=c.marks.splice(i,1);
+  undoStack.push({type:"delete",codingId,mark});
+  markDirty(); renderCatButtons(); renderTimelines(); renderCompare(); renderTrend();
+}
+function undo(){
+  const act=undoStack.pop();
+  if(!act)return;
+  const c=codingById(act.codingId);
+  if(!c)return;
+  if(act.type==="add")c.marks=c.marks.filter(m=>m.id!==act.mark.id);
+  else if(act.type==="clear"){ c.marks=act.marks.slice(); }
+  else{ c.marks.push(act.mark); c.marks.sort((a,b)=>a.t-b.t); }
+  markDirty(); renderCatButtons(); renderTimelines(); renderCompare(); renderTrend();
+}
+
+/* ================= 時間軸 ================= */
+let tlRefs=[];
+function timelineTotal(){
+  let maxMark=0;
+  state.codings.forEach(c=>c.marks.forEach(m=>{ if(m.t>maxMark)maxMark=m.t; }));
+  return Math.max(getDuration(),maxMark,60);
+}
+function buildTimeline(bodyEl,codings,viewKey){
+  const total=timelineTotal();
+  const act=activeCoding();
+  let html="";
+  CATS.forEach(cat=>{
+    let marksHtml="";
+    codings.forEach(c=>{
+      c.marks.filter(m=>m.cat===cat.code).forEach(m=>{
+        const left=clamp(m.t/total*100,0,100);
+        marksHtml+=`<button class="mark${act&&c.id===act.id?" active-coding":""}"
+          data-coding="${c.id}" data-mark="${m.id}" data-t="${m.t}"
+          style="left:${left}%;background:${c.color}"
+          title="${esc(displayName(c))} ${cat.code} ${fmt(m.t)}"></button>`;
+      });
+    });
+    html+=`<div class="tl-row"><span class="lab">${cat.code}</span>
+      <span class="tl-track" data-track="1"><span class="tl-inner">
+        ${marksHtml}<span class="tl-playhead"></span>
+      </span></span></div>`;
+  });
+  let ticks="";
+  const step=total>600?120:total>240?60:30;
+  for(let t=0;t<=total;t+=step){
+    const tr=t===0?"translateX(0)":t>=total?"translateX(-100%)":"translateX(-50%)";
+    ticks+=`<span class="tl-tick" style="left:${t/total*100}%;transform:${tr}">${fmt(t)}</span>`;
+  }
+  html+=`<div class="tl-ruler"><span class="lab"></span>
+    <span class="tl-track" data-track="1"><span class="tl-inner">${ticks}</span></span></div>`;
+  bodyEl.innerHTML=html;
+  const inners=[...bodyEl.querySelectorAll(".tl-inner")];
+  const playheads=[...bodyEl.querySelectorAll(".tl-playhead")];
+  tlRefs.push({inners,playheads,viewKey,total});
+  updateTimelinePositions();
+}
+function updateTimelinePositions(){
+  const t=getTime();
+  tlRefs.forEach(ref=>{
+    const total=timelineTotal();
+    const view=tlView[ref.viewKey];
+    const span=view==="all"?total:Math.min(parseFloat(view),total);
+    const widthPct=total/span*100;
+    let winStart=0;
+    if(span<total)winStart=clamp(t-span*0.35,0,total-span);
+    const tx=-(winStart/total*100);
+    ref.inners.forEach(inner=>{
+      inner.style.width=widthPct+"%";
+      inner.style.transform=`translateX(${tx}%)`;
+    });
+    ref.playheads.forEach(p=>{ p.style.left=clamp(t/total*100,0,100)+"%"; });
+  });
+}
+function renderTimelines(){
+  tlRefs=[];
+  const act=activeCoding();
+  const codingShown=state.blind
+    ?(act?[act]:[])
+    :state.codings.filter(c=>state.visible[c.id]);
+  buildTimeline($("tlCodingBody"),codingShown,"coding");
+  const compareShown=state.codings.filter(c=>state.visible[c.id]);
+  buildTimeline($("tlCompareBody"),compareShown,"compare");
+  renderLegend();
+}
+function renderLegend(){
+  $("compareLegend").innerHTML=state.codings.map(c=>
+    `<button class="chip${state.visible[c.id]?"":" off"}" data-legend="${c.id}"
+       title="表示／非表示を切り替え">
+       <span class="dot" style="background:${c.color}"></span>${esc(displayName(c))}
+     </button>`).join("");
+  document.querySelectorAll("[data-legend]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      state.visible[b.dataset.legend]=!state.visible[b.dataset.legend];
+      markDirty(); renderTimelines();
+    });
+  });
+}
+let longPressTimer=null,suppressClick=false;
+function bindTimelineEvents(bodyEl){
+  bodyEl.addEventListener("click",e=>{
+    if(suppressClick){ suppressClick=false; return; }
+    const mark=e.target.closest(".mark");
+    if(mark){ seekTo(parseFloat(mark.dataset.t)); return; }
+    const track=e.target.closest("[data-track]");
+    if(track){
+      const inner=track.querySelector(".tl-inner");
+      const rect=inner.getBoundingClientRect();
+      if(rect.width>0){
+        const ratio=(e.clientX-rect.left)/rect.width;
+        seekTo(clamp(ratio,0,1)*timelineTotal());
+      }
+    }
+  });
+  bodyEl.addEventListener("contextmenu",e=>{
+    const mark=e.target.closest(".mark");
+    if(mark){
+      e.preventDefault();
+      if(mark.dataset.coding===state.activeId)
+        deleteMark(mark.dataset.coding,mark.dataset.mark);
+    }
+  });
+  bodyEl.addEventListener("pointerdown",e=>{
+    const mark=e.target.closest(".mark");
+    if(!mark||mark.dataset.coding!==state.activeId)return;
+    longPressTimer=setTimeout(()=>{
+      suppressClick=true;
+      deleteMark(mark.dataset.coding,mark.dataset.mark);
+    },550);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>
+    bodyEl.addEventListener(ev,()=>{ if(longPressTimer)clearTimeout(longPressTimer); }));
+}
+
+/* ================= コーディング管理 ================= */
+function optionList(selectedId){
+  return state.codings.map(c=>
+    `<option value="${c.id}"${c.id===selectedId?" selected":""}>${esc(displayName(c))}${c.date?"（"+esc(c.date)+"）":""}</option>`).join("");
+}
+function renderCodingMeta(){
+  ensureSelections();
+  $("codingSelect").innerHTML=optionList(state.activeId);
+  $("compareA").innerHTML=optionList(state.compareA);
+  $("compareB").innerHTML=optionList(state.compareB);
+  $("trendBase").innerHTML=optionList(state.trendBase);
+  const c=activeCoding();
+  const nameInput=$("codingName");
+  if(state.hideNames){
+    nameInput.value=""; nameInput.placeholder="名前を隠しています"; nameInput.disabled=true;
+  }else{
+    nameInput.value=c?c.name:""; nameInput.placeholder="選択中の名前"; nameInput.disabled=!c;
+  }
+  $("codingDate").value=c?(c.date||""):"";
+  $("codingDate").disabled=!c;
+  $("deleteCodingBtn").disabled=!c;
+  $("clearMarksBtn").disabled=!c||c.marks.length===0;
+  $("deleteAllBtn").disabled=state.codings.length===0;
+  $("blindCheck").checked=state.blind;
+  $("tlToggleBtn").classList.toggle("blind-on",state.blind);
+  $("tlToggleBtn").title=state.blind?"時間軸（他の人の印を隠しています）":"時間軸";
+  $("hideNamesCheck").checked=state.hideNames;
+  $("toleranceInput").value=state.tolerance;
+}
+function renderAll(){
+  ensureSelections();
+  renderCodingMeta();
+  renderCatButtons();
+  renderTimelines();
+  renderCompare();
+  renderTrend();
+  updateSaveUI();
+  updatePlayerUI();
+}
+</script>
+
+<script>
+"use strict";
+/* ================= 比較画面 ================= */
+function countTableHTML(){
+  if(!state.codings.length)return `<div class="empty">記録がありません</div>`;
+  const head=`<thead><tr><th></th>${state.codings.map(c=>`<th>${esc(displayName(c))}</th>`).join("")}</tr></thead>`;
+  const rows=CATS.map(cat=>`<tr><td>${cat.code}</td>${
+    state.codings.map(c=>`<td>${countsOf(c)[cat.code]}</td>`).join("")}</tr>`).join("");
+  const total=`<tr class="total-row"><td>合計</td>${state.codings.map(c=>`<td>${c.marks.length}</td>`).join("")}</tr>`;
+  return `<table>${head}<tbody>${rows}${total}</tbody></table>`;
+}
+function agreeTableHTML(){
+  if(state.codings.length<2)return `<div class="empty">比較には2つ以上の記録が必要です</div>`;
+  const head=`<thead><tr><th></th>${state.codings.map(c=>`<th>${esc(displayName(c))}</th>`).join("")}</tr></thead>`;
+  const rows=state.codings.map(a=>`<tr><td>${esc(displayName(a))}</td>${
+    state.codings.map(b=>{
+      if(a.id===b.id)return `<td style="color:var(--muted);background:var(--surface-muted)">—</td>`;
+      const strictVal=strictAgreement(a,b,state.tolerance);
+      const alpha=Math.max(0.03,Math.min(0.28,strictVal*0.28));
+      const bg=`rgba(13,148,136,${alpha.toFixed(3)})`;
+      return `<td style="background:${bg}">${agreementText(a,b)}</td>`;
+    }).join("")}</tr>`).join("");
+  return `<table>${head}<tbody>${rows}</tbody></table>`;
+}
+function renderCompare(){
+  $("countTable").innerHTML=countTableHTML();
+  $("agreeTable").innerHTML=agreeTableHTML();
+  const a=codingById(state.compareA),b=codingById(state.compareB);
+  if(!a||!b||a.id===b.id){
+    $("catAgreeTitle").textContent="カテゴリ別一致率";
+    $("catAgreeTable").innerHTML=`<div class="empty">異なる2つの記録を選んでください</div>`;
+    $("unmatchedList").innerHTML=`<div class="empty">表示するものがありません</div>`;
+    return;
+  }
+  $("catAgreeTitle").textContent=`カテゴリ別一致率（${displayName(a)} × ${displayName(b)}）`;
+  const ca=countsOf(a),cb=countsOf(b);
+  const {pairs}=matchMarks(a,b,state.tolerance,true);
+  const rows=CATS.map(cat=>{
+    const matched=pairs.filter(p=>p.ma.cat===cat.code).length;
+    const denom=ca[cat.code]+cb[cat.code]-matched;
+    const strict=denom===0?"-":(matched/denom).toFixed(2);
+    const mx=Math.max(ca[cat.code],cb[cat.code]);
+    const count=mx===0?"-":(Math.min(ca[cat.code],cb[cat.code])/mx).toFixed(2);
+    const bg=denom===0?"":`rgba(13,148,136,${((matched/denom)*0.22).toFixed(3)})`;
+    return `<tr><td>${cat.code}</td><td>${ca[cat.code]}</td><td>${cb[cat.code]}</td>
+      <td style="background:${bg}">${strict}（${count}）</td></tr>`;
+  }).join("");
+  $("catAgreeTable").innerHTML=`<table><thead><tr><th></th><th>${esc(displayName(a))}</th>
+    <th>${esc(displayName(b))}</th><th>厳密（数だけ）</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+  const strictRes=matchMarks(a,b,state.tolerance,true);
+  const mismatch=matchMarks(
+    {marks:strictRes.onlyA},{marks:strictRes.onlyB},state.tolerance,false);
+  const items=[];
+  mismatch.pairs.forEach(p=>items.push({t:(p.ma.t+p.mb.t)/2,
+    label:`カテゴリ違い： ${displayName(a)} ${p.ma.cat}（${fmt(p.ma.t)}）／ ${displayName(b)} ${p.mb.cat}（${fmt(p.mb.t)}）`,
+    seek:p.ma.t}));
+  mismatch.onlyA.forEach(m=>items.push({t:m.t,
+    label:`${displayName(a)}のみ： ${m.cat}`,seek:m.t}));
+  mismatch.onlyB.forEach(m=>items.push({t:m.t,
+    label:`${displayName(b)}のみ： ${m.cat}`,seek:m.t}));
+  items.sort((x,y)=>x.t-y.t);
+  $("unmatchedList").innerHTML=items.length
+    ?items.map(it=>`<button data-seek="${it.seek}"><span class="t">${fmt(it.t)}</span><span>${esc(it.label)}</span></button>`).join("")
+    :`<div class="empty">片方にしかない印はありません（許容範囲内ですべて一致）</div>`;
+  document.querySelectorAll("#unmatchedList [data-seek]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      seekTo(parseFloat(btn.dataset.seek));
+      $("videoBox").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  });
+}
+
+/* ================= 推移画面 ================= */
+function renderTrend(){
+  const base=codingById(state.trendBase);
+  const others=state.codings.filter(c=>base&&c.id!==base.id)
+    .slice().sort((x,y)=>String(x.date||"").localeCompare(String(y.date||""))
+      ||String(x.name).localeCompare(String(y.name)));
+  if(!base||!others.length){
+    $("trendChart").innerHTML=`<div class="empty">基準と比較する記録がありません</div>`;
+    $("trendTable").innerHTML="";
+    return;
+  }
+  const data=others.map(c=>({c,
+    strict:strictAgreement(base,c,state.tolerance),
+    count:countAgreement(base,c)}));
+  const W=720,H=300,L=76,R=76,T=18,B=42;
+  const x=i=>others.length===1?(L+(W-L-R)/2):L+i*(W-L-R)/(others.length-1);
+  const y=v=>T+(1-v)*(H-T-B);
+  const line=key=>data.map((d,i)=>`${x(i)},${y(d[key])}`).join(" ");
+  let svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="一致率の推移グラフ">`;
+  [0,0.2,0.4,0.6,0.8,1].forEach(v=>{
+    svg+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e2e8f0" stroke-dasharray="3 4"/>
+      <text x="${L-6}" y="${y(v)+4}" font-size="11" fill="#64748b" text-anchor="end">${v.toFixed(1)}</text>`;
+  });
+  svg+=`<polyline points="${line("count")}" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  svg+=`<polyline points="${line("strict")}" fill="none" stroke="#0d9488" stroke-width="3"/>`;
+  data.forEach((d,i)=>{
+    svg+=`<g class="trend-point" data-trend="${d.c.id}">
+      <circle cx="${x(i)}" cy="${y(d.count)}" r="5" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>
+      <circle cx="${x(i)}" cy="${y(d.strict)}" r="6" fill="#0d9488"/>
+      <text x="${x(i)}" y="${y(d.count)-10}" font-size="12" fill="#64748b" text-anchor="middle">${d.count.toFixed(2)}</text>
+      <text x="${x(i)}" y="${y(d.strict)+20}" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">${d.strict.toFixed(2)}</text>
+      <text x="${x(i)}" y="${H-22}" font-size="12" fill="#0f172a" text-anchor="middle">${esc(displayName(d.c))}</text>
+      <text x="${x(i)}" y="${H-6}" font-size="11" fill="#64748b" text-anchor="middle">${esc(d.c.date||"")}</text>
+    </g>`;
+  });
+  svg+=`</svg>
+    <div class="small">実線：厳密な一致率　破線：数だけの一致率　基準：${esc(displayName(base))}</div>`;
+  $("trendChart").innerHTML=svg;
+  document.querySelectorAll("[data-trend]").forEach(g=>{
+    g.addEventListener("click",()=>{
+      state.compareA=base.id; state.compareB=g.dataset.trend;
+      renderCodingMeta(); renderCompare(); switchScreen("compare");
+    });
+  });
+  $("trendTable").innerHTML=`<table><thead><tr><th>記録</th><th>日付</th><th>厳密（数だけ）</th></tr></thead><tbody>${
+    data.map(d=>`<tr><td>${esc(displayName(d.c))}</td><td>${esc(d.c.date||"")}</td>
+      <td>${d.strict.toFixed(2)}（${d.count.toFixed(2)}）</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ================= TSV / JSON ================= */
+function buildTSV(){
+  const lines=[];
+  lines.push(["カテゴリ",...state.codings.map(c=>displayName(c))].join("\t"));
+  CATS.forEach(cat=>lines.push([cat.code,
+    ...state.codings.map(c=>countsOf(c)[cat.code])].join("\t")));
+  lines.push(["合計",...state.codings.map(c=>c.marks.length)].join("\t"));
+  lines.push("");
+  lines.push(["一致率 厳密（数だけ）",...state.codings.map(c=>displayName(c))].join("\t"));
+  state.codings.forEach(a=>lines.push([displayName(a),
+    ...state.codings.map(b=>a.id===b.id?"-":agreementText(a,b))].join("\t")));
+  return lines.join("\n");
+}
+function download(filename,text,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type}));
+  a.download=filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ================= 画面切替 ================= */
+function syncHeaderHeight(){
+  const hdr=document.querySelector("header.top");
+  if(hdr)document.documentElement.style.setProperty("--header-h",Math.ceil(hdr.getBoundingClientRect().height)+"px");
+}
+function setMenuOpen(open){
+  const settingsCard=$("settingsCard");
+  const settingsToggleBtn=$("settingsToggleBtn");
+  const menuBackdrop=$("menuBackdrop");
+  if(!settingsCard||!settingsToggleBtn)return;
+  if(open)syncHeaderHeight();
+  settingsCard.classList.toggle("open",open);
+  if(menuBackdrop)menuBackdrop.classList.toggle("open",open);
+  settingsToggleBtn.setAttribute("aria-expanded",String(open));
+}
+function switchScreen(name){
+  setMenuOpen(false);
+  const videoCard=document.querySelector(".video-card");
+  if(videoCard){
+    if(name==="compare")$("compareVideoSlot").appendChild(videoCard);
+    else document.querySelector(".area-video").appendChild(videoCard);
+  }
+  document.body.classList.toggle("compare-open",name==="compare");
+  ["coding","compare","trend"].forEach(s=>{
+    $("screen-"+s).classList.toggle("active",s===name);
+    $("tab-"+s).classList.toggle("active",s===name);
+    $("tab-"+s).setAttribute("aria-selected",String(s===name));
+  });
+  if(name==="compare"){ renderCompare(); renderTimelines(); }
+  if(name==="trend")renderTrend();
+  updateTimelinePositions();
+}
+
+/* ================= イベント ================= */
+function bindEvents(){
+  ["coding","compare","trend"].forEach(s=>
+    $("tab-"+s).addEventListener("click",()=>switchScreen(s)));
+  $("saveBtn").addEventListener("click",saveData);
+  window.addEventListener("beforeunload",e=>{
+    if(dirty){ e.preventDefault(); e.returnValue=""; }
+  });
+
+  // 動画・設定ドロワーの開閉（ポップアップ表示）
+  const settingsCard=$("settingsCard");
+  const settingsToggleBtn=$("settingsToggleBtn");
+  settingsToggleBtn.addEventListener("click",()=>{
+    setMenuOpen(!settingsCard.classList.contains("open"));
+  });
+  $("menuBackdrop").addEventListener("click",()=>setMenuOpen(false));
+  $("menuCloseBtn").addEventListener("click",()=>setMenuOpen(false));
+
+  // 戻すボタン
+  $("undoBtn").addEventListener("click",undo);
+
+  // 動画
+  $("openFileBtn").addEventListener("click",()=>$("fileInput").click());
+  $("emptyOpenBtn").addEventListener("click",()=>$("fileInput").click());
+  $("fileInput").addEventListener("change",e=>openLocalFile(e.target.files[0]));
+  const box=$("videoBox");
+  ["dragenter","dragover"].forEach(ev=>box.addEventListener(ev,e=>{
+    e.preventDefault(); box.classList.add("dragover"); }));
+  ["dragleave","drop"].forEach(ev=>box.addEventListener(ev,e=>{
+    e.preventDefault(); box.classList.remove("dragover"); }));
+  box.addEventListener("drop",e=>{
+    const f=e.dataTransfer.files&&e.dataTransfer.files[0];
+    if(f)openLocalFile(f);
+  });
+  document.addEventListener("dragover",e=>e.preventDefault());
+  document.addEventListener("drop",e=>e.preventDefault());
+  $("openUrlBtn").addEventListener("click",()=>openUrl($("urlInput").value));
+  $("urlInput").addEventListener("keydown",e=>{
+    if(e.key==="Enter")openUrl($("urlInput").value); });
+  $("playBtn").addEventListener("click",playPause);
+  $("backBtn").addEventListener("click",()=>seekTo(getTime()-5));
+  $("seekBar").addEventListener("input",e=>seekTo(parseFloat(e.target.value)));
+  videoEl.addEventListener("loadedmetadata",()=>{ renderTimelines(); updatePlayerUI(); });
+  videoEl.addEventListener("play",updatePlayerUI);
+  videoEl.addEventListener("pause",updatePlayerUI);
+
+  // コーディング管理
+  $("codingSelect").addEventListener("change",e=>{
+    state.activeId=e.target.value; renderAll(); });
+  $("codingName").addEventListener("input",e=>{
+    const c=activeCoding(); if(!c)return;
+    c.name=e.target.value;
+    markDirty(); renderCodingMetaKeepFocus(); renderCompare(); renderTrend();
+  });
+  $("codingDate").addEventListener("change",e=>{
+    const c=activeCoding(); if(!c)return;
+    c.date=e.target.value; markDirty(); renderAll(); });
+  $("addCodingBtn").addEventListener("click",()=>{
+    const c={id:uid(),name:"新しい記録",date:todayISO(),
+      color:PALETTE[state.codings.length%PALETTE.length],marks:[]};
+    state.codings.push(c); state.activeId=c.id; state.visible[c.id]=true;
+    markDirty(); renderAll();
+    if(!state.hideNames){ $("codingName").focus(); $("codingName").select(); }
+  });
+  $("deleteCodingBtn").addEventListener("click",()=>{
+    const c=activeCoding(); if(!c)return;
+    if(!confirm(`「${displayName(c)}」を削除しますか？印もすべて消えます。`))return;
+    state.codings=state.codings.filter(x=>x.id!==c.id);
+    if(!state.codings.length){
+      const nc=makeInitialCoding();
+      state.codings=[nc]; state.activeId=nc.id; state.visible={[nc.id]:true};
+    }
+    markDirty(); renderAll();
+  });
+  $("clearMarksBtn").addEventListener("click",()=>{
+    const c=activeCoding();
+    if(!c||!c.marks.length)return;
+    if(!confirm(`「${displayName(c)}」の印${c.marks.length}件をすべて消去しますか？\n記録自体は残ります。消去後は「戻す」で取り消せます。`))return;
+    undoStack.push({type:"clear",codingId:c.id,marks:c.marks.slice()});
+    c.marks=[];
+    markDirty(); renderAll();
+  });
+  $("deleteAllBtn").addEventListener("click",()=>{
+    if(!state.codings.length)return;
+    if(!confirm(`記録${state.codings.length}件をすべて削除しますか？印もすべて消えます。動画はそのまま残ります。`))return;
+    const c={id:uid(),name:"新しい記録",date:todayISO(),
+      color:PALETTE[0],marks:[]};
+    state.codings=[c]; state.activeId=c.id; state.visible={[c.id]:true};
+    state.compareA=null; state.compareB=null; state.trendBase=null;
+    undoStack=[];
+    markDirty(); renderAll();
+  });
+  $("blindCheck").addEventListener("change",e=>{
+    state.blind=e.target.checked; markDirty(); renderCodingMeta(); renderTimelines(); });
+  $("hideNamesCheck").addEventListener("change",e=>{
+    state.hideNames=e.target.checked; markDirty(); renderAll(); });
+
+
+  // 時間軸の表示幅
+  document.querySelectorAll("#tlCoding [data-view]").forEach(b=>
+    b.addEventListener("click",()=>{
+      tlView.coding=b.dataset.view;
+      document.querySelectorAll("#tlCoding [data-view]").forEach(x=>
+        x.classList.toggle("active",x===b));
+      updateTimelinePositions(); }));
+  document.querySelectorAll("#tlCompare [data-view]").forEach(b=>
+    b.addEventListener("click",()=>{
+      tlView.compare=b.dataset.view;
+      document.querySelectorAll("#tlCompare [data-view]").forEach(x=>
+        x.classList.toggle("active",x===b));
+      updateTimelinePositions(); }));
+  $("tlExpandBtn").addEventListener("click",()=>{
+    const tl=$("tlCoding");
+    tl.classList.toggle("expanded");
+    $("tlExpandBtn").textContent=tl.classList.contains("expanded")?"時間軸を縮小":"時間軸を拡大";
+  });
+  $("tlToggleBtn").addEventListener("click",()=>{
+    const open=document.body.classList.toggle("timeline-open");
+    $("tlToggleBtn").setAttribute("aria-expanded",String(open));
+    if(open){ renderTimelines(); updateTimelinePositions(); }
+  });
+  bindTimelineEvents($("tlCodingBody"));
+  bindTimelineEvents($("tlCompareBody"));
+
+  // 比較
+  $("compareA").addEventListener("change",e=>{
+    state.compareA=e.target.value; markDirty(); renderCompare(); });
+  $("compareB").addEventListener("change",e=>{
+    state.compareB=e.target.value; markDirty(); renderCompare(); });
+  $("toleranceInput").addEventListener("change",e=>{
+    const v=parseFloat(e.target.value);
+    state.tolerance=isFinite(v)&&v>=0?v:3;
+    e.target.value=state.tolerance;
+    markDirty(); renderCompare(); renderTrend(); });
+  $("trendBase").addEventListener("change",e=>{
+    state.trendBase=e.target.value; markDirty(); renderTrend(); });
+  $("copyTsvBtn").addEventListener("click",async()=>{
+    const tsv=buildTSV();
+    try{ await navigator.clipboard.writeText(tsv); alert("件数表をコピーしました。Excelに貼り付けできます。"); }
+    catch(e){ download("coding-counts.tsv",tsv,"text/tab-separated-values"); }
+  });
+  $("downloadTsvBtn").addEventListener("click",()=>
+    download("coding-counts.tsv",buildTSV(),"text/tab-separated-values"));
+
+  // JSON
+  $("exportBtn").addEventListener("click",()=>{
+    download("coding-data.json",JSON.stringify(state,null,2),"application/json"); });
+  $("exportFileBtn").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="coding-data.json"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  });
+  $("importBtn").addEventListener("click",()=>$("importInput").click());
+  $("importInput").addEventListener("change",e=>{
+    const f=e.target.files[0]; if(!f)return;
+    f.text().then(text=>{
+      const s=JSON.parse(text);
+      if(!s||!Array.isArray(s.codings))throw new Error("形式が違います");
+      if(!confirm(`読み込んだ記録${s.codings.length}件を追加しますか？同じ記録は新しい内容に置き換わります。`))return;
+      const importedIds=new Set(s.codings.map(c=>c.id));
+      let merged=state.codings.filter(c=>!importedIds.has(c.id));
+      // 空の初期記録だけの場合は取り除く
+      if(merged.length===1&&merged[0].name==="新しい記録"&&(!merged[0].marks||merged[0].marks.length===0)&&s.codings.length>0)merged=[];
+      state.codings=merged.concat(s.codings);
+      s.codings.forEach(c=>{ state.visible[c.id]=true; });
+      if(!state.codings.some(c=>c.id===state.activeId))state.activeId=state.codings[0]?state.codings[0].id:null;
+      undoStack=[]; markDirty(); renderAll();
+    }).catch(err=>alert("読み込めませんでした: "+err.message));
+    e.target.value="";
+  });
+
+  // キーボード
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&$("settingsCard").classList.contains("open")){
+      e.preventDefault(); setMenuOpen(false); return;
+    }
+    const tag=(e.target.tagName||"").toLowerCase();
+    const inField=tag==="input"||tag==="select"||tag==="textarea"||e.target.isContentEditable;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
+      if(!inField){ e.preventDefault(); undo(); }
+      return;
+    }
+    if(inField)return;
+    if(e.key===" "){ e.preventDefault(); playPause(); }
+    else if(e.key==="ArrowLeft"){ e.preventDefault(); seekTo(getTime()-5); }
+    else if(/^[1-8]$/.test(e.key)){ addMark(CATS[+e.key-1].code); }
+  });
+  window.addEventListener("resize",()=>{ syncHeaderHeight(); updateTimelinePositions(); });
+}
+function renderCodingMetaKeepFocus(){
+  const active=document.activeElement;
+  renderCodingMeta();
+  if(active&&active.id==="codingName"&&document.activeElement!==active)
+    $("codingName").focus();
+}
+
+/* ================= 初期化 ================= */
+loadData();
+ensureSelections();
+renderAll();
+try{ bindEvents(); }catch(e){ console.error(e); }
+const hashScreen=location.hash.replace("#","");
+if(["compare","trend"].includes(hashScreen))switchScreen(hashScreen);
+
+/* Service Worker（http/httpsのときだけ。単体ファイルでも壊れない） */
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+/* 検証用フック */
+window.__codingTest={countAgreement,strictAgreement,matchMarks,state:()=>state};
+if(new URLSearchParams(location.search).has("test")){
+  const cs=state.codings;
+  const out=[];
+  for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++)
+    out.push(cs[i].name+" x "+cs[j].name
+      +" count="+countAgreement(cs[i],cs[j]).toFixed(3)
+      +" strict="+strictAgreement(cs[i],cs[j],3).toFixed(3));
+  const pre=document.createElement("pre");
+  pre.id="testOutput"; pre.textContent=out.join("\n");
+  document.body.appendChild(pre);
+}
+</script>
+</body>
+</html>

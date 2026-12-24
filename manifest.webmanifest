@@ -1,0 +1,1 @@
+{"background_color":"#f4f6f8","description":"映像を見ながら言語分析（DPICSコーディング）をするツール","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"ja","name":"コーディングツール","scope":"./","short_name":"コーディング","start_url":"./coding.html","theme_color":"#0f766e"}
