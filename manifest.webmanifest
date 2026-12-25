@@ -1,1 +1,17 @@
-{"background_color":"#f4f6f8","description":"映像を見ながら言語分析（DPICSコーディング）をするツール","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"ja","name":"コーディングツール","scope":"./","short_name":"コーディング","start_url":"./coding.html","theme_color":"#0f766e"}
+{
+  "name": "PCIT Coding",
+  "short_name": "PCIT Coding",
+  "start_url": "/coding-web/",
+  "scope": "/coding-web/",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
